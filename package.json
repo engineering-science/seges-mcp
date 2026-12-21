@@ -1,0 +1,69 @@
+{
+  "name": "@engineering-science/seges.ai",
+  "version": "0.4.1",
+  "description": "Seges.ai MCP: turn satellite imagery, soil & weather signals, and field records into clear, auditable daily decisions across crops, forestry, aquaculture, livestock, and compliance. Local stdio launcher for the public remote MCP server at https://seges.ai/api/mcp.",
+  "license": "MIT",
+  "author": "Seges.ai <zereo@seges.ai>",
+  "homepage": "https://seges.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zereo0317/seges-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zereo0317/seges-mcp/issues"
+  },
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "require": "./index.cjs",
+      "default": "./index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "seges-mcp": "bin/cli.js",
+    "seges-ai-mcp": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "index.cjs",
+    "index.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "seges",
+    "seges-ai",
+    "agriculture",
+    "agtech",
+    "precision-agriculture",
+    "farming",
+    "satellite",
+    "remote-sensing",
+    "irrigation",
+    "fertilization",
+    "crop-care",
+    "forestry",
+    "aquaculture",
+    "livestock",
+    "compliance",
+    "eudr",
+    "oauth",
+    "streamable-http"
+  ],
+  "dependencies": {
+    "mcp-remote": "^0.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "ai.seges/seges-farm-mcp"
+}
