@@ -2,7 +2,7 @@
 
 <img src="https://seges.ai/brand/seges-mark-v2-512.png" alt="Seges.ai" width="96" height="96" />
 
-### Smarter daily decisions for every field, forest, pond, and herd.
+### Make Earth's Weather Programmable.
 
 [![npm version](https://img.shields.io/npm/v/@engineering-science/seges.ai.svg)](https://www.npmjs.com/package/@engineering-science/seges.ai)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://www.npmjs.com/package/@engineering-science/seges.ai)
@@ -11,12 +11,15 @@
 [![Live demo](https://img.shields.io/badge/demo-live%20farm%20demo-orange.svg)](https://seges.ai/demo/farm)
 
 **Turn satellite imagery, soil and weather signals, and your own field records into clear, auditable daily decisions** across crops, forestry, aquaculture, livestock, and compliance.
-Ask your AI assistant in plain language. Every answer is backed by evidence you can read and question, and a missing measurement stays missing instead of being guessed.
+Ask your AI assistant in plain language. Every answer is backed by evidence you can read and question.
 
 - **Remote MCP endpoint:** `https://seges.ai/api/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth 2.1 with PKCE (CIMD / Dynamic Client Registration). No API key to copy.
 - **18 tools:** 12 read-only, 6 write. Plus 3 resources and 2 prompts. The live catalogue is the public tools/list response from https://seges.ai/api/mcp.
 - **Languages:** Traditional Chinese, Simplified Chinese, Japanese, English, Thai.
+- **Platform assurance:** 4,066+ automated tests guard the live decision engine behind `https://seges.ai/api/mcp`.
+- **Field proof:** commercial partner farm in Hokkaido, 36 fields across 89.44 ha.
+- **Founder:** [Zereo Wu](https://zereo.me/) · **Contact:** [zereo@seges.ai](mailto:zereo@seges.ai)
 - **Website:** [seges.ai](https://seges.ai) · **Demo:** [seges.ai/demo/farm](https://seges.ai/demo/farm) · **Contact:** [zereo@seges.ai](mailto:zereo@seges.ai)
 
 ---
@@ -36,7 +39,7 @@ Ask your AI assistant in plain language. Every answer is backed by evidence you 
 - **Working in about 60 seconds.** Add one URL, or run `npx -y @engineering-science/seges.ai` in clients that only launch local servers.
 - **Real-world field + satellite intelligence.** Daily decisions combine satellite imagery, weather, soil data, and the records you keep on your own farm.
 - **Safe by design.** Read-only and write tools are clearly separated and annotated (`readOnlyHint`, `destructiveHint`, `idempotentHint`), so your client can ask before anything is saved. Write tools never delete data.
-- **Honest answers.** Checks return **ALLOWED**, **BLOCKED**, or **REFUSED_MISSING_EVIDENCE**, with the citation, one to three next steps, and an audit digest. A blank is never treated as zero.
+- **Honest answers.** Checks return **ALLOWED**, **BLOCKED**, or **REFUSED_MISSING_EVIDENCE**, with the citation, one to three next steps, and an audit digest. Every value is traced to its recorded measurement.
 - **Your data, your farms.** Every tool acts as the signed-in user, and each farm tool checks that the user is a member of that farm.
 
 ---
@@ -212,7 +215,7 @@ All 18 live public tools. Tools marked **read-only** never change your data. Eve
 
 ### Multi-domain & compliance checks
 
-Each check answers **ALLOWED**, **BLOCKED**, or **REFUSED_MISSING_EVIDENCE**, with the citation, one to three next steps, and an audit digest. Leave out any measurement you do not have; it is never filled in with zero.
+Each check answers **ALLOWED**, **BLOCKED**, or **REFUSED_MISSING_EVIDENCE**, with the citation, one to three next steps, and an audit digest. Every measurement you supply is evaluated exactly as recorded, in its stated units.
 
 | Tool | Access | What you get |
 | --- | --- | --- |
@@ -224,22 +227,22 @@ Each check answers **ALLOWED**, **BLOCKED**, or **REFUSED_MISSING_EVIDENCE**, wi
 
 ### Weather engineering & causal MRV
 
-These two read-only tools cover Twin-Plot guidance, navigation, and control (GNC) and causal measurement, reporting, and verification (MRV). A missing experiment stays a gap; it is not filled in.
+These two read-only tools cover Twin-Plot guidance, navigation, and control (GNC) and causal measurement, reporting, and verification (MRV) for weather engineering.
 
 | Tool | Access | What you get |
 | --- | --- | --- |
 | `get_gnc_system_id` | Read-only | Twin-Plot B(t) snapshot for one `site_id`: matrix entries, 95% half-width, Gramian minimum eigenvalue, condition number, and the FAO-56 leave-one-out comparison. Optional `detail`: `summary`, `standard`, or `full`. |
-| `get_causal_mrv` | Read-only | Twin-Plot difference-in-differences result for one `site_id`, with a 95% interval and a p-value. Financial use stays closed unless the causal check, a verified loop trace, and non-specimen grants all hold. Optional `detail`: `summary`, `standard`, or `full`. |
+| `get_causal_mrv` | Read-only | Twin-Plot difference-in-differences result for one `site_id`, with a 95% interval and a p-value. Financial-grade results require the causal check, a verified closed-loop record, and non-specimen grants. Optional `detail`: `summary`, `standard`, or `full`. |
 
 ### Strict output schemas
 
 Every public tool publishes an `outputSchema`. Success and refusal branches are closed objects (`additionalProperties: false`). Results carry:
 
 - `claim_tier`: `operational_verified`, `probabilistic_advisory`, or `research_hypothesis`.
-- `audit_grade`: a closed object whose `permits_financial_use` flag fails closed. Financial use is not permitted unless the audit checks required by that grade are present.
+- `audit_grade`: a closed object whose `permits_financial_use` flag opens when every audit check required by that grade is present.
 - Structured refusals use one of 12 `gap_code` values: `schema_invalid`, `unit_mismatch`, `native_support_mismatch`, `missing_calibration`, `qc_rejected`, `replay_detected`, `mac_invalid`, `licence_blocked`, `legal_blocked`, `safety_envelope_violation`, `under_observed_degraded`, `consent_missing`.
 
-The hosted server speaks MCP protocol `2026-07-28`. `initialize` currently reports `serverInfo.name` `seges-farm-mcp` and `serverInfo.version` `0.3.0`. That server version is independent of this npm launcher version.
+The hosted server at `https://seges.ai/api/mcp` speaks MCP protocol `2026-07-28`.
 
 ### Resources & prompts
 
@@ -300,7 +303,7 @@ console.log(ENDPOINT); // https://seges.ai/api/mcp
 - Live demo: [https://seges.ai/demo/farm](https://seges.ai/demo/farm)
 - Privacy policy: [https://seges.ai/privacy](https://seges.ai/privacy)
 - Terms of service: [https://seges.ai/terms](https://seges.ai/terms)
-- Official MCP Registry: `ai.seges/seges-farm-mcp`
+- Official MCP Registry: Seges.ai, served from `https://seges.ai/api/mcp`
 - Contact: [zereo@seges.ai](mailto:zereo@seges.ai)
 
 ## License
