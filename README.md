@@ -241,10 +241,6 @@ Every public tool publishes an `outputSchema`. Success and refusal branches are 
 
 The hosted server speaks MCP protocol `2026-07-28`. `initialize` currently reports `serverInfo.name` `seges-farm-mcp` and `serverInfo.version` `0.3.0`. That server version is independent of this npm launcher version.
 
-### Compute behind the API
-
-The decision API includes a C++20 physics core (`cpp/seges_physics`), the Rust `seges_core` kernels, and a Go edge ingest gateway (`services/ingest-gateway`). Those are backend compute components, not extra MCP tools.
-
 ### Resources & prompts
 
 - **Resources:** `seges://farms` (my farms), `seges://farm/{farmId}/today` (today's decision), `seges://farm/{farmId}/status` (learning status).
@@ -300,6 +296,7 @@ console.log(ENDPOINT); // https://seges.ai/api/mcp
 ## Links
 
 - Website: [https://seges.ai](https://seges.ai)
+- Founder: [Zereo Wu](https://zereo.me/)
 - Live demo: [https://seges.ai/demo/farm](https://seges.ai/demo/farm)
 - Privacy policy: [https://seges.ai/privacy](https://seges.ai/privacy)
 - Terms of service: [https://seges.ai/terms](https://seges.ai/terms)
