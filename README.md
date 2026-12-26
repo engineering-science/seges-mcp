@@ -15,7 +15,7 @@ Ask your AI assistant in plain language. Every answer is backed by evidence you 
 
 - **Remote MCP endpoint:** `https://seges.ai/api/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth 2.1 with PKCE (CIMD / Dynamic Client Registration). No API key to copy.
-- **16 tools:** 10 read-only, 6 write. Plus 3 resources and 2 prompts.
+- **18 tools:** 12 read-only, 6 write. Plus 3 resources and 2 prompts. The live catalogue is the public tools/list response from https://seges.ai/api/mcp.
 - **Languages:** Traditional Chinese, Simplified Chinese, Japanese, English, Thai.
 - **Website:** [seges.ai](https://seges.ai) · **Demo:** [seges.ai/demo/farm](https://seges.ai/demo/farm) · **Contact:** [zereo@seges.ai](mailto:zereo@seges.ai)
 
@@ -179,7 +179,7 @@ Accept: application/json, text/event-stream
 
 ## Tools Reference
 
-All 16 live tools. Tools marked **read-only** never change your data. Every tool accepts an optional `lang` (`zh-TW`, `zh-CN`, `ja`, `en`, `th`). Start with `list_my_farms`, then `get_today_decision`.
+All 18 live public tools. Tools marked **read-only** never change your data. Every tool accepts an optional `lang` (`zh-TW`, `zh-CN`, `ja`, `en`, `th`). Start with `list_my_farms`, then `get_today_decision`.
 
 ### Farms & field boundaries
 
@@ -220,6 +220,30 @@ Each check answers **ALLOWED**, **BLOCKED**, or **REFUSED_MISSING_EVIDENCE**, wi
 | `evaluate_forestry_stand` | Read-only | Checks a forest stand: five-pool carbon balance, wildfire and drought alert, and canopy check against the EU Deforestation Regulation (EUDR, Regulation (EU) 2023/1115). |
 | `evaluate_aquaculture_pond` | Read-only | Checks a pond: dissolved oxygen and aeration trigger, ammonia toxicity, thermal growth, nitrogen and phosphorus balance, and water exchange. |
 | `evaluate_livestock_herd` | Read-only | Checks a herd: enteric methane, manure methane and nitrous oxide, pasture residual floor, and heat stress (temperature-humidity index). |
+
+
+### Weather engineering & causal MRV
+
+These two read-only tools cover Twin-Plot guidance, navigation, and control (GNC) and causal measurement, reporting, and verification (MRV). A missing experiment stays a gap; it is not filled in.
+
+| Tool | Access | What you get |
+| --- | --- | --- |
+| `get_gnc_system_id` | Read-only | Twin-Plot B(t) snapshot for one `site_id`: matrix entries, 95% half-width, Gramian minimum eigenvalue, condition number, and the FAO-56 leave-one-out comparison. Optional `detail`: `summary`, `standard`, or `full`. |
+| `get_causal_mrv` | Read-only | Twin-Plot difference-in-differences result for one `site_id`, with a 95% interval and a p-value. Financial use stays closed unless the causal check, a verified loop trace, and non-specimen grants all hold. Optional `detail`: `summary`, `standard`, or `full`. |
+
+### Strict output schemas
+
+Every public tool publishes an `outputSchema`. Success and refusal branches are closed objects (`additionalProperties: false`). Results carry:
+
+- `claim_tier`: `operational_verified`, `probabilistic_advisory`, or `research_hypothesis`.
+- `audit_grade`: a closed object whose `permits_financial_use` flag fails closed. Financial use is not permitted unless the audit checks required by that grade are present.
+- Structured refusals use one of 12 `gap_code` values: `schema_invalid`, `unit_mismatch`, `native_support_mismatch`, `missing_calibration`, `qc_rejected`, `replay_detected`, `mac_invalid`, `licence_blocked`, `legal_blocked`, `safety_envelope_violation`, `under_observed_degraded`, `consent_missing`.
+
+The hosted server speaks MCP protocol `2026-07-28`. `initialize` currently reports `serverInfo.name` `seges-farm-mcp` and `serverInfo.version` `0.3.0`. That server version is independent of this npm launcher version.
+
+### Compute behind the API
+
+The decision API includes a C++20 physics core (`cpp/seges_physics`), the Rust `seges_core` kernels, and a Go edge ingest gateway (`services/ingest-gateway`). Those are backend compute components, not extra MCP tools.
 
 ### Resources & prompts
 
