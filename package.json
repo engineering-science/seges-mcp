@@ -1,7 +1,7 @@
 {
   "name": "@engineering-science/seges.ai",
-  "version": "0.5.2",
-  "description": "Seges.ai MCP: turn satellite imagery, soil & weather signals, and field records into clear, auditable daily decisions across crops, forestry, aquaculture, livestock, and compliance. Local stdio launcher for the public remote MCP server at https://seges.ai/api/mcp.",
+  "version": "0.5.3",
+  "description": "Seges.ai MCP: turn satellite imagery, soil & weather signals, and field records into clear, auditable daily decisions across crops, weather engineering, forestry, aquaculture, livestock, and compliance. Local stdio launcher for the public remote MCP server at https://seges.ai/api/mcp.",
   "license": "MIT",
   "author": "Seges.ai <zereo@seges.ai>",
   "homepage": "https://seges.ai",
@@ -57,7 +57,10 @@
     "compliance",
     "eudr",
     "oauth",
-    "streamable-http"
+    "streamable-http",
+    "weather-engineering",
+    "gnc",
+    "mrv"
   ],
   "dependencies": {
     "mcp-remote": "^0.19.0"

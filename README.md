@@ -219,7 +219,7 @@ Each check answers **ALLOWED**, **BLOCKED**, or **REFUSED_MISSING_EVIDENCE**, wi
 
 | Tool | Access | What you get |
 | --- | --- | --- |
-| `evaluate_legal_compliance` | Read-only | Checks whether a proposed act is allowed: irrigation, fertilization, pesticide application, timber harvest, aquaculture discharge, livestock stocking, or a carbon-credit claim, for the jurisdictions and date you give. |
+| `evaluate_legal_compliance` | Read-only | Checks whether a proposed act is allowed: irrigation, fertilization, pesticide application, timber harvest, aquaculture discharge, livestock stocking, weather modification (`weather_modification`, with `licensed_authority_ref`), or a carbon-credit claim, for the jurisdictions and date you give. |
 | `evaluate_forestry_stand` | Read-only | Checks a forest stand: five-pool carbon balance, wildfire and drought alert, and canopy check against the EU Deforestation Regulation (EUDR, Regulation (EU) 2023/1115). |
 | `evaluate_aquaculture_pond` | Read-only | Checks a pond: dissolved oxygen and aeration trigger, ammonia toxicity, thermal growth, nitrogen and phosphorus balance, and water exchange. |
 | `evaluate_livestock_herd` | Read-only | Checks a herd: enteric methane, manure methane and nitrous oxide, pasture residual floor, and heat stress (temperature-humidity index). |
@@ -231,7 +231,7 @@ These two read-only tools cover Twin-Plot guidance, navigation, and control (GNC
 
 | Tool | Access | What you get |
 | --- | --- | --- |
-| `get_gnc_system_id` | Read-only | Twin-Plot B(t) snapshot for one `site_id`: matrix entries, 95% half-width, Gramian minimum eigenvalue, condition number, and the FAO-56 leave-one-out comparison. Optional `detail`: `summary`, `standard`, or `full`. |
+| `get_gnc_system_id` | Read-only | Twin-Plot B(t) snapshot for one `site_id`: matrix entries with `state_labels`, `actuator_labels`, and explicit SI `units`, plus 95% half-width, Gramian minimum eigenvalue, condition number, and the FAO-56 leave-one-out comparison. Optional `detail`: `summary`, `standard`, or `full`. |
 | `get_causal_mrv` | Read-only | Twin-Plot difference-in-differences result for one `site_id`, with a 95% interval and a p-value. Financial-grade results require the causal check, a verified closed-loop record, and non-specimen grants. Optional `detail`: `summary`, `standard`, or `full`. |
 
 ### Strict output schemas
@@ -242,7 +242,7 @@ Every public tool publishes an `outputSchema`. Success and refusal branches are 
 - `audit_grade`: a closed object whose `permits_financial_use` flag opens when every audit check required by that grade is present.
 - Structured refusals use one of 12 `gap_code` values: `schema_invalid`, `unit_mismatch`, `native_support_mismatch`, `missing_calibration`, `qc_rejected`, `replay_detected`, `mac_invalid`, `licence_blocked`, `legal_blocked`, `safety_envelope_violation`, `under_observed_degraded`, `consent_missing`.
 
-The hosted server at `https://seges.ai/api/mcp` speaks MCP protocol `2026-07-28`.
+The hosted server at `https://seges.ai/api/mcp` (`serverInfo.version: 0.5.0`) speaks MCP protocol `2026-07-28`.
 
 ### Resources & prompts
 
