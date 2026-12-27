@@ -227,20 +227,16 @@ Each check answers **ALLOWED**, **BLOCKED**, or **REFUSED_MISSING_EVIDENCE**, wi
 
 ### Weather engineering & causal MRV
 
-These two read-only tools cover Twin-Plot guidance, navigation, and control (GNC) and causal measurement, reporting, and verification (MRV) for weather engineering.
+These two read-only tools cover guidance, navigation, and control (GNC) and causal measurement, reporting, and verification (MRV) for weather engineering.
 
 | Tool | Access | What you get |
 | --- | --- | --- |
-| `get_gnc_system_id` | Read-only | Twin-Plot B(t) snapshot for one `site_id`: matrix entries with `state_labels`, `actuator_labels`, and explicit SI `units`, plus 95% half-width, Gramian minimum eigenvalue, condition number, and the FAO-56 leave-one-out comparison. Optional `detail`: `summary`, `standard`, or `full`. |
-| `get_causal_mrv` | Read-only | Twin-Plot difference-in-differences result for one `site_id`, with a 95% interval and a p-value. Financial-grade results require the causal check, a verified closed-loop record, and non-specimen grants. Optional `detail`: `summary`, `standard`, or `full`. |
+| `get_gnc_system_id` | Read-only | The identified control model for one `site_id`: state and actuator labels with explicit SI `units`, plus a 95% uncertainty band, so operators can see how the site responds before a weather-engineering decision. Optional `detail`: `summary`, `standard`, or `full`. |
+| `get_causal_mrv` | Read-only | The causal effect estimate for one `site_id`, with a 95% interval and a p-value, so weather-engineering outcomes are measured against a matched comparison. Results prepared for financial use include the causal check and a verified closed-loop record. Optional `detail`: `summary`, `standard`, or `full`. |
 
 ### Strict output schemas
 
-Every public tool publishes an `outputSchema`. Success and refusal branches are closed objects (`additionalProperties: false`). Results carry:
-
-- `claim_tier`: `operational_verified`, `probabilistic_advisory`, or `research_hypothesis`.
-- `audit_grade`: a closed object whose `permits_financial_use` flag opens when every audit check required by that grade is present.
-- Structured refusals use one of 12 `gap_code` values: `schema_invalid`, `unit_mismatch`, `native_support_mismatch`, `missing_calibration`, `qc_rejected`, `replay_detected`, `mac_invalid`, `licence_blocked`, `legal_blocked`, `safety_envelope_violation`, `under_observed_degraded`, `consent_missing`.
+Every public tool publishes an `outputSchema`. Success and refusal branches are closed objects (`additionalProperties: false`). Each result states how strongly the evidence supports the claim and whether the audit record is complete enough for operational and financial use. When a request cannot be completed, the response returns a structured reason and the next step.
 
 The hosted server at `https://seges.ai/api/mcp` (`serverInfo.version: 0.5.0`) speaks MCP protocol `2026-07-28`.
 
